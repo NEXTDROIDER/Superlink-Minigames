@@ -5,7 +5,7 @@
   "type": "game",
   "category": "New",
   "description": "Игра выйшла.",
-  "entry": "base.html",
+  "entry": "index.html",
   "icon": "icon.svg",
   "author": "CocoStore × SuPerLink"
 }
