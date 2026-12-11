@@ -1,0 +1,11 @@
+{
+  "id": "subway",
+  "name": "Subway Surfers",
+  "version": "1.1.0",
+  "type": "game",
+  "category": "Аркада",
+  "description": "3D Subway Surfers на WebGL. Исправлена загрузка текстуры персонажа, добавлены сенсорные кнопки.",
+  "entry": "base.html",
+  "icon": "icon.svg",
+  "author": "Rohan Chacko × SuPerLink"
+}
