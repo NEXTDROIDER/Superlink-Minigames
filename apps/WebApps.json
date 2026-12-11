@@ -78,6 +78,11 @@
       "entry": "webapps/color/base.html"
     },
     {
+      "id": "subway",
+      "path": "webapps/subway/webapp.json",
+      "entry": "webapps/subway/base.html"
+    },
+    {
       "id": "mcpeweb",
       "path": "webapps/mcpeweb/webapp.json",
       "entry": "https://sangraphic.github.io/MCPEweb/"
