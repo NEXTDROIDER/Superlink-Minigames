@@ -91,7 +91,8 @@ const skins=[
 const hats=[['Без шапки','',0],['Кепка','🧢',60],['Корона','👑',250],['Кот','🐱',180],['Космошлем','🪖',220],['Уши','🐰',140],['Волшебник','🧙',230],['Наушники','🎧',120]];
 const trails=[['Нет','',0],['Искры','✨',90],['Звёзды','⭐',120],['Снег','❄️',110],['Огоньки','🔥',170],['Конфетти','🎉',160]];
 let save={coins:180,tickets:2,unlocked:1,stars:{},skin:0,hat:0,trail:0,ownedSkin:[0],ownedHat:[0],ownedTrail:[0],up:{speed:0,jump:0,shield:0,magnet:0},daily:0};
-try{const x=JSON.parse(localStorage.getItem('zaceperSkySave')||'null');if(x)save=Object.assign(save,x)}catch(e){}\nsave.tickets=Number.isFinite(save.tickets)?save.tickets:2;save.ownedSkin=Array.isArray(save.ownedSkin)?save.ownedSkin:[0];save.ownedHat=Array.isArray(save.ownedHat)?save.ownedHat:[0];save.ownedTrail=Array.isArray(save.ownedTrail)?save.ownedTrail:[0];
+try{const x=JSON.parse(localStorage.getItem('zaceperSkySave')||'null');if(x)save=Object.assign(save,x)}catch(e){}
+save.tickets=Number.isFinite(save.tickets)?save.tickets:2;save.ownedSkin=Array.isArray(save.ownedSkin)?save.ownedSkin:[0];save.ownedHat=Array.isArray(save.ownedHat)?save.ownedHat:[0];save.ownedTrail=Array.isArray(save.ownedTrail)?save.ownedTrail:[0];
 function persist(){try{localStorage.setItem('zaceperSkySave',JSON.stringify(save))}catch(e){}}
 function wallet(){ $('wallet').textContent='🪙 '+save.coins+' · 🎟 '+save.tickets }
 function view(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));if(id==='levels')renderLevels();if(id==='shop')renderShop();if(id==='upgrades')renderUpgrades();if(id==='gacha')renderGacha();wallet()}
