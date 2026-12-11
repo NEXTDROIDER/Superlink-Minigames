@@ -78,9 +78,9 @@
       "entry": "webapps/color/base.html"
     },
     {
-      "id": "zacep",
-      "path": "zacep/webapp.json",
-      "entry": "zacep/index.html"
+      "id": "zaceper",
+      "path": "apps/zaceper/webapp.json",
+      "entry": "apps/zaceper/base.html"
     }
   ]
 }
