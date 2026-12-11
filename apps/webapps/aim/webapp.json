@@ -1,0 +1,11 @@
+{
+  "id": "aim",
+  "name": "Меткость",
+  "version": "1.0.0",
+  "type": "game",
+  "category": "Аркада",
+  "description": "Попадай по мишени.",
+  "entry": "base.html",
+  "icon": "icon.svg",
+  "author": "CocoStore × SuPerLink"
+}

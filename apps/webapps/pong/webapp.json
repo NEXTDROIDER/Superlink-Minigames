@@ -1,0 +1,11 @@
+{
+  "id": "pong",
+  "name": "Pong",
+  "version": "1.0.0",
+  "type": "game",
+  "category": "Аркада",
+  "description": "Отбивай мяч.",
+  "entry": "base.html",
+  "icon": "icon.svg",
+  "author": "CocoStore × SuPerLink"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "typing",
+  "name": "Печатай",
+  "version": "1.0.0",
+  "type": "game",
+  "category": "Обучение",
+  "description": "Печатай слова на скорость.",
+  "entry": "base.html",
+  "icon": "icon.svg",
+  "author": "CocoStore × SuPerLink"
+}

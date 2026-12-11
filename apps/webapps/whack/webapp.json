@@ -1,0 +1,11 @@
+{
+  "id": "whack",
+  "name": "Ударь крота",
+  "version": "1.0.0",
+  "type": "game",
+  "category": "Аркада",
+  "description": "Лови появляющегося крота.",
+  "entry": "base.html",
+  "icon": "icon.svg",
+  "author": "CocoStore × SuPerLink"
+}

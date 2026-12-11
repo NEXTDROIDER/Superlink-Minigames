@@ -1,0 +1,11 @@
+{
+  "id": "zaceper",
+  "name": "Zaceper",
+  "version": "1.0.0",
+  "type": "game",
+  "category": "Скоро",
+  "description": "Игра пока готовится к выходу.",
+  "entry": "base.html",
+  "icon": "icon.svg",
+  "author": "CocoStore × SuPerLink"
+}

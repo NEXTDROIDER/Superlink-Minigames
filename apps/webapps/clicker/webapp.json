@@ -1,0 +1,11 @@
+{
+  "id": "clicker",
+  "name": "Кликер",
+  "version": "1.0.0",
+  "type": "game",
+  "category": "Казуальная",
+  "description": "Набирай очки.",
+  "entry": "base.html",
+  "icon": "icon.svg",
+  "author": "CocoStore × SuPerLink"
+}

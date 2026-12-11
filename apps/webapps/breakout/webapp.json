@@ -1,0 +1,11 @@
+{
+  "id": "breakout",
+  "name": "Арканоид",
+  "version": "1.0.0",
+  "type": "game",
+  "category": "Аркада",
+  "description": "Разбивай блоки.",
+  "entry": "base.html",
+  "icon": "icon.svg",
+  "author": "CocoStore × SuPerLink"
+}

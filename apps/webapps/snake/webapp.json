@@ -1,0 +1,11 @@
+{
+  "id": "snake",
+  "name": "Змейка",
+  "version": "1.0.0",
+  "type": "game",
+  "category": "Аркада",
+  "description": "Собирай очки и избегай препятствий.",
+  "entry": "base.html",
+  "icon": "icon.svg",
+  "author": "CocoStore × SuPerLink"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "memory",
+  "name": "Память",
+  "version": "1.0.0",
+  "type": "game",
+  "category": "Головоломка",
+  "description": "Находи одинаковые пары карточек.",
+  "entry": "base.html",
+  "icon": "icon.svg",
+  "author": "CocoStore × SuPerLink"
+}

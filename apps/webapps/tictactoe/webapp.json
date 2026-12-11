@@ -1,0 +1,11 @@
+{
+  "id": "tictactoe",
+  "name": "Крестики-нолики",
+  "version": "1.0.0",
+  "type": "game",
+  "category": "Настольная",
+  "description": "Сыграй с компьютером.",
+  "entry": "base.html",
+  "icon": "icon.svg",
+  "author": "CocoStore × SuPerLink"
+}

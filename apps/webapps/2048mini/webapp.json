@@ -1,0 +1,11 @@
+{
+  "id": "2048mini",
+  "name": "Пятнашки",
+  "version": "1.0.0",
+  "type": "game",
+  "category": "Головоломка",
+  "description": "Собери числа по порядку.",
+  "entry": "base.html",
+  "icon": "icon.svg",
+  "author": "CocoStore × SuPerLink"
+}
