@@ -106,7 +106,7 @@ new ResizeObserver(resize).observe(canvas);
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove('show'),1400)}
 function start(i){
  view('game');const l=levels[i],base=save.up.shield;
- game={level:i,phase:'approach',t:0,scroll:0,player:{x:90,y:0,vy:0,on:true,frame:0,inv:0},train:{x:W+80,y:H-175,speed:180+ i*4,door:0},obstacles:[],coins:[],particles:[],hp:3+base,got:0,goal:l.coins,dist:l.distance,boardTime:0,elapsed:0,ended:false,score:0,stars:0,shake:0};
+ game={level:i,phase:'approach',t:0,scroll:0,player:{x:90,y:0,vy:0,on:true,frame:0,inv:0},train:{x:W*.78,y:H-175,speed:180+ i*4,door:0},obstacles:[],coins:[],particles:[],hp:3+base,got:0,goal:l.coins,dist:l.distance,boardTime:0,elapsed:0,ended:false,score:0,stars:0,shake:0};
  for(let n=0;n<l.coins+8;n++)game.coins.push({x:W+220+n*105+Math.random()*35,y:H-155-Math.sin(n*1.4)*35,taken:false});
  $('gameActions').classList.remove('show');$('stageHud').textContent='УРОВЕНЬ '+(i+1)+' · '+l.name;$('health').textContent='❤'.repeat(game.hp);$('coinHud').textContent='🪙 0';last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);toast('Беги к двери и нажми ПРЫЖОК!')
 }
@@ -153,7 +153,9 @@ function draw(){
   ctx.fillStyle='#fff';ctx.font='bold 14px system-ui';ctx.textAlign='center';ctx.fillText('ОТКРЫТАЯ ДВЕРЬ',game.train.x+Math.max(157,W*.27),H-208);
   ctx.fillStyle='#ffe08a';ctx.fillRect(0,H-111,W,3);
  }else{
-  drawTrain();
+  ctx.fillStyle='#253a60';ctx.fillRect(0,0,W,H-100);
+  ctx.fillStyle='#172747';ctx.fillRect(0,0,W,18);
+  for(let wx=24;wx<W;wx+=Math.max(120,W/5)){rounded(wx,65,Math.min(100,W/6),105,12,'#8fc9e8','#d8f5ff');ctx.fillStyle='#ffffff55';ctx.fillRect(wx+8,73,8,88)}
   const p=game.player;
   rounded(0,H-110,W,110,0,'#273a5c');
   ctx.fillStyle='#9fb3d6';for(let x=20;x<W;x+=70)ctx.fillRect(x,H-105,42,5);
@@ -182,10 +184,12 @@ function update(dt){
   p.x=Math.max(25,Math.min(W-35,p.x+move*speed*dt));
   if(p.on&&p.y===0&&g.jump){p.vy=420*(1+save.up.jump*.08);p.on=false;g.jump=false}
   p.vy-=1050*dt;p.y+=p.vy*dt;if(p.y<=0){p.y=0;p.vy=0;p.on=true}
-  if(g.train.x<W*.72)g.train.x-=g.train.speed*.7*dt;
   board();
   if(g.train.x<-W*.5&&g.phase==='approach')end(false,'Поезд уехал','Нужно добраться до двери и прыгнуть внутрь.');
  }else if(g.phase==='ride'){
+  p.x=Math.max(35,Math.min(W-35,p.x+move*speed*dt));
+  if(p.on&&g.jump){p.vy=390*(1+save.up.jump*.08);p.on=false;g.jump=false}
+  p.vy-=1050*dt;p.y+=p.vy*dt;if(p.y<=0){p.y=0;p.vy=0;p.on=true}
   g.boardTime+=dt;g.dist-=dt*(145+g.level*4);
   if(g.obstacles.length===0||g.obstacles[g.obstacles.length-1].x<W-160)spawnObstacle();
   g.obstacles.forEach(o=>{o.x-= (190+g.level*5)*dt;if(!o.hit&&o.x<p.x+15&&o.x+o.w>p.x-12&&p.y<o.h+12){o.hit=true;if(p.inv<=0){g.hp--;p.inv=1.1;g.shake=8;burst(p.x,H-120,'#ff758c',12);$('health').textContent='❤'.repeat(Math.max(0,g.hp));if(g.hp<=0)end(false,'Поездка окончена','Слишком много столкновений. Улучши защиту или попробуй ещё раз.')}}});
