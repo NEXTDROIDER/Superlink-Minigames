@@ -1,0 +1,7 @@
+Subway Surfers WebGL 2.0
+Original project: https://github.com/RohanChacko/Subway-Surfers
+Copyright (c) 2019 Rohan Chacko
+License: MIT
+
+The game source, scripts, and textures are loaded from the original project via jsDelivr.
+SuperLink integration adds responsive layout, touch controls, and a CORS-enabled texture loader.
