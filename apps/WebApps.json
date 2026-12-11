@@ -76,6 +76,11 @@
       "id": "color",
       "path": "webapps/color/webapp.json",
       "entry": "webapps/color/base.html"
+    },
+    {
+      "id": "mcpeweb",
+      "path": "webapps/mcpeweb/webapp.json",
+      "entry": "https://sangraphic.github.io/MCPEweb/"
     }
   ]
 }
