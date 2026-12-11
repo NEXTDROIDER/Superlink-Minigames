@@ -4,6 +4,7 @@ function player(gl) {
   const colors=[0,1,2,3]; // skin, red hoodie, blue trousers, dark shoes
   const tileU=i=>(i+0.5)/4;
   function box(cx,cy,cz,sx,sy,sz,color){
+    cy += 0.635; // keep the feet aligned with the original ground level
     const x0=cx-sx/2,x1=cx+sx/2,y0=cy-sy/2,y1=cy+sy/2,z0=cz-sz/2,z1=cz+sz/2;
     const faces=[
       {n:[0,0,1],v:[[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]]},
