@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#07111d">
+<title>Subway Surfers — SuPerLink MiniGames</title>
+<link rel="stylesheet" href="https://raw.githubusercontent.com/RohanChacko/Subway-Surfers/master/style.css">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#07111d;touch-action:none;font-family:Arial,sans-serif}
+#glcanvas{position:fixed;inset:0;width:100vw;height:100dvh;display:block;margin:0;padding:0}
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(1,7,14,.68);z-index:10}
+.modal-content{width:min(88vw,420px);height:auto;min-height:220px;padding:26px 20px;border:1px solid rgba(255,255,255,.2);border-radius:22px;background:linear-gradient(145deg,rgba(11,28,43,.96),rgba(4,10,18,.96));opacity:1;box-shadow:0 18px 70px #000a;animation:pop .35s ease-out}
+.modal-header{padding:0;text-align:center}
+.modal-header p{color:#fff;font-weight:900;font-size:clamp(25px,7vw,42px);margin:8px 0 20px;text-shadow:0 3px 20px #00bfff66}
+.modal-header .game_score{font-size:19px!important}
+.modal-footer{width:0;height:0;border-top:22px solid transparent;border-bottom:22px solid transparent;border-left:36px solid #28d7ff;margin:18px auto 0;filter:drop-shadow(0 0 10px #28d7ff);cursor:pointer}
+.play_again{display:none;justify-content:center;margin:22px auto 0!important;padding:13px 22px;border-radius:12px;background:#16b8dc;color:#00131c!important;font-size:19px!important;font-weight:900}
+.score{position:fixed;top:12px;left:12px;right:auto;bottom:auto;width:auto;height:auto;z-index:4;display:none}
+.score_content{margin:0}
+.score_box{width:auto;min-width:104px;height:auto;padding:8px 14px;border:1px solid #ffffff38;border-radius:13px;background:#071827d9;color:#fff;opacity:1}
+.score_box h1{font-size:12px;margin:0;color:#8edff2;text-transform:uppercase;letter-spacing:2px}
+.score_box h2{font-size:22px;margin:2px 0 0;color:#fff}
+#touch-controls{position:fixed;inset:auto 0 max(16px,env(safe-area-inset-bottom)) 0;z-index:5;display:none;justify-content:space-between;align-items:end;padding:0 18px;pointer-events:none}
+body.playing #touch-controls{display:flex}
+.pad{display:flex;gap:10px;align-items:center;pointer-events:auto}
+.touch-btn{width:58px;height:58px;border:1px solid #ffffff55;border-radius:18px;background:#061a2bd9;color:#fff;font-size:25px;font-weight:900;box-shadow:0 5px 20px #0007;touch-action:none;user-select:none}
+.touch-btn:active{background:#0ca8ca;transform:scale(.96)}
+#jump-btn{width:76px;height:76px;border-radius:50%;border:2px solid #71eaff;background:#087b9dcc;font-size:14px;letter-spacing:1px}
+@keyframes pop{from{transform:translateY(18px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+@media(min-width:900px){#touch-controls{padding:0 28px}.touch-btn{width:64px;height:64px}#jump-btn{width:82px;height:82px}}
+</style>
+</head>
+<body>
+<canvas id="glcanvas" width="1024" height="800"></canvas>
+<div id="ModalBox" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <p class="game_title"></p>
+      <p class="game_score" style="font-size:20px"></p>
+      <div class="modal-footer" id="arrow" aria-label="Начать игру"></div>
+      <p class="play_again" id="play_again"></p>
+    </div>
+  </div>
+</div>
+<div id="GameScore" class="score">
+  <div class="score_content"><div class="score_box"><h1>Score</h1><h2 class="score_gain">0</h2></div></div>
+</div>
+<div id="touch-controls" aria-label="Мобильное управление">
+  <div class="pad">
+    <button class="touch-btn" data-key="37" aria-label="Влево">‹</button>
+    <button class="touch-btn" data-key="39" aria-label="Вправо">›</button>
+  </div>
+  <div class="pad"><button class="touch-btn" id="jump-btn" data-key="32">ПРЫЖОК</button></div>
+</div>
+<script>
+var modal=document.getElementById('ModalBox');
+var score=document.getElementById('GameScore');
+var music=new sound('https://raw.githubusercontent.com/RohanChacko/Subway-Surfers/master/assets/bgmusic.mp3');
+function start(){modal.style.display='flex';document.querySelector('.game_title').textContent='SUBWAY SURFERS';document.querySelector('.play_again').style.display='none';}
+document.getElementById('arrow').addEventListener('click',start_box);
+document.getElementById('play_again').addEventListener('click',restart_game);
+function start_box(){game_start=true;document.body.classList.add('playing');music.play().catch(function(){});modal.style.display='none';score.style.display='flex';}
+function restart_game(){document.location.reload();}
+function update_score(){var node=document.querySelector('.score_gain');if(typeof objects!=='undefined'&&objects[0])node.textContent=objects[0].score;}
+function Game_over(){document.body.classList.remove('playing');modal.style.display='flex';score.style.display='none';document.querySelector('.game_title').textContent=game_over?'GAME OVER':'YOU WON!';var out=document.querySelector('.game_score');out.textContent='Your score: '+objects[0].score;out.style.display='block';var arrow=document.querySelector('.modal-footer');arrow.style.display='none';var again=document.querySelector('.play_again');again.style.display='flex';again.textContent='Играть снова';music.stop();}
+function sound(src){this.sound=document.createElement('audio');this.sound.src=src;this.sound.loop=true;this.sound.setAttribute('preload','auto');this.sound.style.display='none';document.body.appendChild(this.sound);this.play=function(){return this.sound.play();};this.stop=function(){this.sound.pause();this.sound.currentTime=0;};}
+start();
+</script>
+<script src="https://raw.githubusercontent.com/RohanChacko/Subway-Surfers/master/libs/gl-matrix.js"></script>
+<script src="https://raw.githubusercontent.com/RohanChacko/Subway-Surfers/master/libs/jquery-3.3.1.min.js"></script>
+<script src="https://raw.githubusercontent.com/RohanChacko/Subway-Surfers/master/libs/webgl-utils.js"></script>
+<script src="https://raw.githubusercontent.com/RohanChacko/Subway-Surfers/master/src/utility.js"></script>
+<script src="https://raw.githubusercontent.com/RohanChacko/Subway-Surfers/master/src/camera.js"></script>
+<script src="./texture.js"></script>
+<script src="https://raw.githubusercontent.com/RohanChacko/Subway-Surfers/master/src/finishline.js"></script>
+<script src="https://raw.githubusercontent.com/RohanChacko/Subway-Surfers/master/src/boost.js"></script>
+<script src="https://raw.githubusercontent.com/RohanChacko/Subway-Surfers/master/src/obstacle.js"></script>
+<script src="https://raw.githubusercontent.com/RohanChacko/Subway-Surfers/master/src/barrier.js"></script>
+<script src="https://raw.githubusercontent.com/RohanChacko/Subway-Surfers/master/src/coin.js"></script>
+<script src="https://raw.githubusercontent.com/RohanChacko/Subway-Surfers/master/src/ground.js"></script>
+<script src="https://raw.githubusercontent.com/RohanChacko/Subway-Surfers/master/src/track.js"></script>
+<script src="https://raw.githubusercontent.com/RohanChacko/Subway-Surfers/master/src/police.js"></script>
+<script src="https://raw.githubusercontent.com/RohanChacko/Subway-Surfers/master/src/player.js"></script>
+<script src="https://raw.githubusercontent.com/RohanChacko/Subway-Surfers/master/src/wall.js"></script>
+<script src="https://raw.githubusercontent.com/RohanChacko/Subway-Surfers/master/src/keyhandler.js"></script>
+<script>
+(function(){
+  function tapKey(code){if(typeof statusKeys==='undefined')return;statusKeys[code]=true;window.setTimeout(function(){statusKeys[code]=false;},150);}
+  document.querySelectorAll('[data-key]').forEach(function(btn){
+    btn.addEventListener('pointerdown',function(e){e.preventDefault();e.stopPropagation();tapKey(Number(btn.getAttribute('data-key')));});
+    btn.addEventListener('contextmenu',function(e){e.preventDefault();});
+  });
+  var canvas=document.getElementById('glcanvas'),startX=0,startY=0;
+  canvas.addEventListener('pointerdown',function(e){startX=e.clientX;startY=e.clientY;});
+  canvas.addEventListener('pointerup',function(e){
+    var dx=e.clientX-startX,dy=e.clientY-startY;
+    if(Math.max(Math.abs(dx),Math.abs(dy))<28)return;
+    if(Math.abs(dx)>Math.abs(dy))tapKey(dx<0?37:39);else if(dy<0)tapKey(32);
+  });
+  canvas.addEventListener('contextmenu',function(e){e.preventDefault();});
+})();
+</script>
+<script src="https://raw.githubusercontent.com/RohanChacko/Subway-Surfers/master/src/draw.js"></script>
+<script src="https://raw.githubusercontent.com/RohanChacko/Subway-Surfers/master/src/main.js"></script>
+</body>
+</html>
