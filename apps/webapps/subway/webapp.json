@@ -1,0 +1,11 @@
+{
+  "id": "subway",
+  "name": "Subway Surfers",
+  "version": "1.0.0",
+  "type": "game",
+  "category": "Аркада",
+  "description": "3D WebGL endless runner: trains, obstacles, coins and mobile touch controls.",
+  "entry": "base.html",
+  "icon": "icon.svg",
+  "author": "Rohan Chacko · SuPerLink"
+}
