@@ -17,6 +17,24 @@ header{height:54px;display:flex;align-items:center;justify-content:space-between
 .subtitle{color:#c5d6ff;margin:5px 0 24px;font-weight:650}
 .menuBtns{display:grid;grid-template-columns:repeat(2,minmax(130px,220px));gap:12px;width:min(100%,460px)}
 .menuBtns button:first-child{grid-column:1/-1;background:linear-gradient(180deg,#1688a8,#145477);border-color:#63eaff;font-size:18px;padding:17px}
+.gachaBtn{background:linear-gradient(145deg,#6e3cb3,#bd4b9c)!important;border-color:#e6a6ff!important}
+#lootGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.lootbox{position:relative;overflow:hidden;padding:18px 12px;border-radius:18px;text-align:center;border:1px solid #8a79c5;background:radial-gradient(circle at 50% 5%,#6856a6,#202345 72%);box-shadow:0 7px 0 #0a1024}
+.lootbox.gold{background:radial-gradient(circle at 50% 5%,#9e7635,#29233b 72%);border-color:#e9c36e}
+.lootbox.legend{background:radial-gradient(circle at 50% 5%,#a13e86,#2c2048 72%);border-color:#ff9ee2}
+.boxIcon{font-size:55px;filter:drop-shadow(0 0 14px #fff6);animation:floaty 2s ease-in-out infinite}
+.lootbox h3{margin:6px 0}.lootbox p{font-size:12px;color:#d3d5f4;min-height:34px}
+.lootbox button{width:100%;background:linear-gradient(180deg,#b65be0,#6832a4);border-color:#e3a7ff}
+.odds{font-size:11px;color:#c8c5ec;line-height:1.6;margin:10px 0 16px}
+#collection{display:grid;grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:8px;margin-top:16px}
+.collectItem{border:1px solid #405782;border-radius:13px;background:#172344;padding:10px;text-align:center;font-size:12px}
+.collectItem .ci{font-size:28px}.collectItem small{display:block;color:#aabbe0;margin-top:4px}
+#lootResult{position:absolute;z-index:10;inset:0;background:#080b1ddd;display:none;align-items:center;justify-content:center;padding:15px}
+#lootResult.show{display:flex}.lootModal{width:min(100%,440px);max-height:90%;overflow:auto;background:linear-gradient(145deg,#40336d,#131c39);border:1px solid #b18ce7;border-radius:22px;padding:20px;text-align:center;box-shadow:0 20px 80px #000b}
+#lootReward{font-size:76px;animation:floaty 1.2s infinite}.rarity{font-weight:1000;letter-spacing:2px;margin:6px}.rarity.common{color:#d5def5}.rarity.rare{color:#5bc7ff}.rarity.epic{color:#d68bff}.rarity.legendary{color:#ffd86b}
+.hashDetails{text-align:left;margin-top:14px;border:1px solid #ffffff24;border-radius:12px;padding:9px;font-size:10px;color:#b9c9e8;overflow-wrap:anywhere}
+.hashDetails summary{font-size:12px;font-weight:800;cursor:pointer;color:#fff}
+.hashDetails code{display:block;white-space:normal;margin-top:6px;color:#9deaff}
 .smallNote{font-size:12px;color:#b8c8e9;margin-top:18px;max-width:420px;line-height:1.5}
 .topline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.topline h2{margin:0;font-size:21px}
 .back{padding:8px 12px}
@@ -47,11 +65,12 @@ footer{height:24px;text-align:center;color:#8395bd;font-size:10px}
 </style></head><body>
 <div id="app"><header><div class="brand">NEXT<span>DROIDER</span> · ZACEPER</div><div class="wallet" id="wallet">🪙 0</div></header>
 <main id="screen">
-<section id="home" class="view active"><div class="logo">SKY <span>EXPRESS</span></div><div class="subtitle">2D приключение · садись в вагон · собирай монеты</div><div class="menuBtns"><button id="play">▶ ИГРАТЬ</button><button id="levelsBtn">🗺 УРОВНИ</button><button id="shopBtn">🎨 КОСМЕТИКА</button><button id="upgradeBtn">⚡ ПРОКАЧКА</button><button id="dailyBtn">🎁 БОНУС</button></div><div class="smallNote">Это вымышленный аркадный мир: герой запрыгивает с платформы прямо в открытый пассажирский вагон. Никаких реальных железнодорожных трюков.</div></section>
+<section id="home" class="view active"><div class="logo">SKY <span>EXPRESS</span></div><div class="subtitle">2D приключение · садись в вагон · собирай монеты</div><div class="menuBtns"><button id="play">▶ ИГРАТЬ</button><button id="levelsBtn">🗺 УРОВНИ</button><button id="shopBtn">🎨 КОСМЕТИКА</button><button id="upgradeBtn">⚡ ПРОКАЧКА</button><button id="gachaBtn" class="gachaBtn">🎁 ГАЧА / БОКСЫ</button><button id="dailyBtn">🎁 БОНУС</button></div><div class="smallNote">Это вымышленный аркадный мир: герой запрыгивает с платформы прямо в открытый пассажирский вагон. Никаких реальных железнодорожных трюков.</div></section>
 <section id="levels" class="view"><div class="topline"><h2>🗺 Карта миров</h2><button class="back" data-home>← НАЗАД</button></div><div id="levelGrid"></div></section>
 <section id="shop" class="view"><div class="topline"><h2>🎨 Гардероб</h2><button class="back" data-home>← НАЗАД</button></div><div id="shopGrid"></div></section>
 <section id="upgrades" class="view"><div class="topline"><h2>⚡ Прокачка</h2><button class="back" data-home>← НАЗАД</button></div><div id="upgradeGrid"></div></section>
-<section id="game" class="view"><canvas id="gameCanvas"></canvas><div id="hud"><div class="pill" id="stageHud">УРОВЕНЬ 1</div><div class="pill" id="health">❤❤❤</div><div class="pill" id="coinHud">🪙 0</div></div><div id="toast"></div><button id="pauseBtn">Ⅱ</button><div id="controls"><div class="pad"><button class="ctrl" id="left">◀</button><button class="ctrl" id="right">▶</button></div><button class="ctrl" id="jump">ПРЫЖОК</button></div><div id="gameActions"><div class="modal"><h2 id="resultTitle">ПАУЗА</h2><p id="resultText"></p><div class="modalBtns"><button id="resultPrimary">ПРОДОЛЖИТЬ</button><button id="resultSecondary">В МЕНЮ</button></div></div></div></section>
+<section id="gacha" class="view"><div class="topline"><h2>🎁 Гача-центр</h2><button class="back" data-home>← НАЗАД</button></div><div class="odds">Награды только за игровые монеты и билеты. Шансы указаны открыто. Повторные предметы превращаются в монеты.</div><div id="lootGrid"></div><h3>📚 Моя коллекция</h3><div id="collection"></div></section>
+<section id="game" class="view"><canvas id="gameCanvas"></canvas><div id="hud"><div class="pill" id="stageHud">УРОВЕНЬ 1</div><div class="pill" id="health">❤❤❤</div><div class="pill" id="coinHud">🪙 0</div></div><div id="toast"></div><button id="pauseBtn">Ⅱ</button><div id="controls"><div class="pad"><button class="ctrl" id="left">◀</button><button class="ctrl" id="right">▶</button></div><button class="ctrl" id="jump">ПРЫЖОК</button></div><div id="lootResult"><div class="lootModal"><div id="lootReward">🎁</div><div id="lootRarity" class="rarity">НАГРАДА</div><h2 id="lootName">Сюрприз!</h2><p id="lootDesc"></p><details class="hashDetails"><summary>🔐 Как рассчитан результат</summary><div id="hashTrace"></div></details><button id="lootClose" style="width:100%;margin-top:14px">ЗАБРАТЬ</button></div></div><div id="gameActions"><div class="modal"><h2 id="resultTitle">ПАУЗА</h2><p id="resultText"></p><div class="modalBtns"><button id="resultPrimary">ПРОДОЛЖИТЬ</button><button id="resultSecondary">В МЕНЮ</button></div></div></div></section>
 </main><footer>2D • автономная игра • прогресс сохраняется на устройстве</footer></div>
 <script>
 (()=>{
@@ -71,13 +90,13 @@ const skins=[
 ];
 const hats=[['Без шапки','',0],['Кепка','🧢',60],['Корона','👑',250],['Кот','🐱',180],['Космошлем','🪖',220],['Уши','🐰',140],['Волшебник','🧙',230],['Наушники','🎧',120]];
 const trails=[['Нет','',0],['Искры','✨',90],['Звёзды','⭐',120],['Снег','❄️',110],['Огоньки','🔥',170],['Конфетти','🎉',160]];
-let save={coins:180,unlocked:1,stars:{},skin:0,hat:0,trail:0,ownedSkin:[0],ownedHat:[0],ownedTrail:[0],up:{speed:0,jump:0,shield:0,magnet:0},daily:0};
-try{const x=JSON.parse(localStorage.getItem('zaceperSkySave')||'null');if(x)save=Object.assign(save,x)}catch(e){}
+let save={coins:180,tickets:2,unlocked:1,stars:{},skin:0,hat:0,trail:0,ownedSkin:[0],ownedHat:[0],ownedTrail:[0],up:{speed:0,jump:0,shield:0,magnet:0},daily:0};
+try{const x=JSON.parse(localStorage.getItem('zaceperSkySave')||'null');if(x)save=Object.assign(save,x)}catch(e){}\nsave.tickets=Number.isFinite(save.tickets)?save.tickets:2;save.ownedSkin=Array.isArray(save.ownedSkin)?save.ownedSkin:[0];save.ownedHat=Array.isArray(save.ownedHat)?save.ownedHat:[0];save.ownedTrail=Array.isArray(save.ownedTrail)?save.ownedTrail:[0];
 function persist(){try{localStorage.setItem('zaceperSkySave',JSON.stringify(save))}catch(e){}}
-function wallet(){ $('wallet').textContent='🪙 '+save.coins }
-function view(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));if(id==='levels')renderLevels();if(id==='shop')renderShop();if(id==='upgrades')renderUpgrades();wallet()}
+function wallet(){ $('wallet').textContent='🪙 '+save.coins+' · 🎟 '+save.tickets }
+function view(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));if(id==='levels')renderLevels();if(id==='shop')renderShop();if(id==='upgrades')renderUpgrades();if(id==='gacha')renderGacha();wallet()}
 document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>view('home'));
-$('levelsBtn').onclick=()=>view('levels');$('shopBtn').onclick=()=>view('shop');$('upgradeBtn').onclick=()=>view('upgrades');
+$('levelsBtn').onclick=()=>view('levels');$('shopBtn').onclick=()=>view('shop');$('upgradeBtn').onclick=()=>view('upgrades');$('gachaBtn').onclick=()=>view('gacha');
 function renderLevels(){
  $('levelGrid').innerHTML=levels.map((l,i)=>{const open=i<save.unlocked,st=save.stars[i]||0;return '<button class="level '+(!open?'locked ':'')+(st?'done':'')+'" data-l="'+i+'" '+(!open?'disabled':'')+'><div class="num">УРОВЕНЬ '+(i+1)+' · '+('★'.repeat(st)||'☆☆☆')+'</div><div class="name">'+['☁️','🌇','🌙','💎','🌆','❄️'][l.world]+' '+l.name+'</div><div class="stars">Сложность '+l.difficulty+'/6</div></button>'}).join('');
  $('levelGrid').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>start(+b.dataset.l))
@@ -96,6 +115,69 @@ const upgradeInfo=[
  {id:'shield',name:'Защита',icon:'🛡️',desc:'Один дополнительный шанс в вагоне',prices:[100,180,280,420],values:['3 сердца','4 сердца','5 сердец','6 сердец','7 сердец']},
  {id:'magnet',name:'Магнит',icon:'🧲',desc:'Притягивает монеты поблизости',prices:[90,160,260,400],values:['обычный','+25%','+50%','+75%','+100%']}
 ];
+const rarityInfo=[
+ {id:'common',name:'ОБЫЧНЫЙ',chance:60,color:'#d5def5'},
+ {id:'rare',name:'РЕДКИЙ',chance:25,color:'#5bc7ff'},
+ {id:'epic',name:'ЭПИЧЕСКИЙ',chance:11,color:'#d68bff'},
+ {id:'legendary',name:'ЛЕГЕНДАРНЫЙ',chance:4,color:'#ffd86b'}
+];
+const boxTypes=[
+ {id:'basic',name:'Облачный бокс',icon:'📦',cost:1,currency:'ticket',desc:'Один бесплатный билет. Отличный старт.'},
+ {id:'gold',name:'Золотой бокс',icon:'🎁',cost:250,currency:'coin',desc:'Больше шансов на редкие находки.',weights:[48,30,16,6]},
+ {id:'legend',name:'Космический бокс',icon:'💎',cost:600,currency:'coin',desc:'Повышенные шансы на эпические предметы.',weights:[25,35,28,12]}
+];
+async function sha256(text){
+ if(!globalThis.crypto?.subtle)throw new Error('SHA-256 недоступен в этом WebView. Открой игру через HTTPS.');
+ const bytes=new TextEncoder().encode(text),hash=await crypto.subtle.digest('SHA-256',bytes);
+ return Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('');
+}
+function wordFromHex(hex,offset){return Number.parseInt(hex.slice(offset,offset+8),16)>>>0}
+function binary32(n){return n.toString(2).padStart(32,'0')}
+function poolFor(tier){
+ const pools={
+ common:[...skins.map((x,i)=>({kind:'skin',i,icon:'🎨',name:x[0]})).filter(x=>x.i>0&&x.i<7),...hats.map((x,i)=>({kind:'hat',i,icon:x[1]||'🙂',name:x[0]})).filter(x=>x.i>0&&x.i<3)],
+ rare:[...skins.map((x,i)=>({kind:'skin',i,icon:'🎨',name:x[0]})).filter(x=>x.i>=7&&x.i<14),...hats.map((x,i)=>({kind:'hat',i,icon:x[1]||'🙂',name:x[0]})).filter(x=>x.i>=3&&x.i<6),...trails.map((x,i)=>({kind:'trail',i,icon:x[1]||'✨',name:x[0]})).filter(x=>x.i>0&&x.i<3)],
+ epic:[...skins.map((x,i)=>({kind:'skin',i,icon:'🎨',name:x[0]})).filter(x=>x.i>=14),...hats.map((x,i)=>({kind:'hat',i,icon:x[1]||'🙂',name:x[0]})).filter(x=>x.i>=6),...trails.map((x,i)=>({kind:'trail',i,icon:x[1]||'✨',name:x[0]})).filter(x=>x.i>=3)],
+ legendary:[{kind:'skin',i:19,icon:'🌈',name:'Радуга'},{kind:'trail',i:5,icon:'🎉',name:'Конфетти'},{kind:'hat',i:2,icon:'👑',name:'Корона'}]
+ };
+ return pools[tier]||pools.common;
+}
+function isOwned(item){return save[item.kind==='skin'?'ownedSkin':item.kind==='hat'?'ownedHat':'ownedTrail'].includes(item.i)}
+function addOwned(item){const key=item.kind==='skin'?'ownedSkin':item.kind==='hat'?'ownedHat':'ownedTrail';if(!save[key].includes(item.i)){save[key].push(item.i);return true}return false}
+function renderGacha(){
+ $('lootGrid').innerHTML=boxTypes.map(b=>'<div class="lootbox '+b.id+'"><div class="boxIcon">'+b.icon+'</div><h3>'+b.name+'</h3><p>'+b.desc+'</p><button data-box="'+b.id+'">ОТКРЫТЬ · '+(b.currency==='ticket'?'🎟 '+b.cost:'🪙 '+b.cost)+'</button></div>').join('');
+ $('lootGrid').querySelectorAll('[data-box]').forEach(b=>b.onclick=()=>openBox(b.dataset.box));
+ const all=[...save.ownedSkin.map(i=>({icon:'🎨',name:skins[i]?.[0],type:'Расцветка'})),...save.ownedHat.map(i=>({icon:hats[i]?.[1]||'🙂',name:hats[i]?.[0],type:'Головной убор'})),...save.ownedTrail.map(i=>({icon:trails[i]?.[1]||'✨',name:trails[i]?.[0],type:'Эффект'}))].filter(x=>x.name);
+ $('collection').innerHTML=all.map(x=>'<div class="collectItem"><div class="ci">'+x.icon+'</div><b>'+x.name+'</b><small>'+x.type+'</small></div>').join('');
+}
+async function openBox(id){
+ const box=boxTypes.find(x=>x.id===id);if(!box)return;
+ if(box.currency==='ticket'&&save.tickets<box.cost){toast('Не хватает билетов!');return}
+ if(box.currency==='coin'&&save.coins<box.cost){toast('Не хватает монет!');return}
+ if(box.currency==='ticket')save.tickets-=box.cost;else save.coins-=box.cost;
+ wallet();persist();$('lootGrid').querySelectorAll('button').forEach(b=>b.disabled=true);
+ try{
+  const seedArray=new Uint32Array(1);crypto.getRandomValues(seedArray);const seed=seedArray[0];
+  const hash=await sha256('ZACEPER-GACHA-V1:'+seed);
+  const binary=binary32(wordFromHex(hash,0));
+  const rollNumber=wordFromHex(hash,0);
+  const normalized=rollNumber/4294967296*10000;
+  const weights=box.weights||[60,25,11,4];let cursor=0,tier=rarityInfo[0];
+  for(let i=0;i<rarityInfo.length;i++){cursor+=weights[i]*100;if(normalized<cursor){tier=rarityInfo[i];break}}
+  const pool=poolFor(tier.id),pick=pool[wordFromHex(hash,8)%pool.length];
+  let duplicate=!addOwned(pick),rewardCoins=0;
+  if(duplicate){rewardCoins=tier.id==='legendary'?300:tier.id==='epic'?120:tier.id==='rare'?55:25;save.coins+=rewardCoins}
+  save.skin=save.skin;persist();wallet();renderGacha();
+  $('lootReward').textContent=duplicate?'🪙':pick.icon;
+  $('lootRarity').textContent=tier.name+' · '+weights[rarityInfo.indexOf(tier)]+'%';$('lootRarity').className='rarity '+tier.id;
+  $('lootName').textContent=duplicate?'ДУБЛИКАТ: '+pick.name:pick.name;
+  $('lootDesc').textContent=duplicate?'Предмет уже был в коллекции. Компенсация: +'+rewardCoins+' монет.':'Новая награда добавлена в твою коллекцию!';
+  $('hashTrace').innerHTML='<b>1. Случайное число:</b><code>'+seed+'</code><b>2. SHA-256:</b><code>'+hash+'</code><b>3. Первые 32 бита хеша:</b><code>'+binary+'</code><b>4. Двоичное → десятичное:</b><code>'+binary+' = '+rollNumber+'</code><b>5. Диапазон для выбора:</b><code>'+normalized.toFixed(4)+' / 10000</code><b>6. Редкость:</b><code>'+tier.name+'</code>';
+  $('lootResult').classList.add('show');
+ }catch(e){if(box.currency==='ticket')save.tickets+=box.cost;else save.coins+=box.cost;persist();wallet();toast(e.message||'Не удалось открыть бокс');}
+ finally{$('lootGrid').querySelectorAll('button').forEach(b=>b.disabled=false)}
+}
+$('lootClose').onclick=()=>$('lootResult').classList.remove('show');
 function renderUpgrades(){
  $('upgradeGrid').innerHTML=upgradeInfo.map(u=>{const n=save.up[u.id],max=n>=4;return '<div class="item"><div class="swatch">'+u.icon+'</div><b>'+u.name+' · ур. '+(n+1)+'</b><small>'+u.desc+'<br>'+u.values[n]+'</small><button data-up="'+u.id+'" '+(max||save.coins<u.prices[n]?'disabled':'')+'>'+(max?'МАКС':'ПРОКАЧАТЬ · 🪙 '+u.prices[n])+'</button></div>'}).join('');
  $('upgradeGrid').querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{const u=upgradeInfo.find(x=>x.id===b.dataset.up),n=save.up[u.id];if(n>=4||save.coins<u.prices[n])return;save.coins-=u.prices[n];save.up[u.id]++;persist();renderUpgrades();wallet()})
@@ -201,7 +283,7 @@ function update(dt){
 function end(win,title,msg){
  if(!game||game.ended)return;game.ended=true;game.phase='end';cancelAnimationFrame(raf);
  let reward=0,stars=0;
- if(win){stars=game.hp>=3?3:game.hp===2?2:1;reward=35+game.level*7+game.got*2;save.coins+=reward;save.unlocked=Math.max(save.unlocked,Math.min(30,game.level+2));save.stars[game.level]=Math.max(save.stars[game.level]||0,stars);persist()}
+ if(win){stars=game.hp>=3?3:game.hp===2?2:1;reward=35+game.level*7+game.got*2;save.coins+=reward;if((game.level+1)%3===0)save.tickets++;save.unlocked=Math.max(save.unlocked,Math.min(30,game.level+2));save.stars[game.level]=Math.max(save.stars[game.level]||0,stars);persist()}
  else{reward=Math.floor(game.got*1.2);save.coins+=reward;persist()}
  wallet();$('resultTitle').textContent=title;$('resultText').textContent=msg+(reward?' · награда: 🪙 '+reward:'')+(win?' · '+('★'.repeat(stars)):'');
  $('resultPrimary').textContent=win?(game.level<29?'СЛЕДУЮЩИЙ УРОВЕНЬ':'ЕЩЁ РАЗ'):'ПОВТОРИТЬ';$('resultSecondary').textContent='В МЕНЮ';$('gameActions').classList.add('show');
@@ -218,7 +300,7 @@ document.addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='a')inputU
 function pause(){if(!game||game.ended)return;game.ended=true;cancelAnimationFrame(raf);$('resultTitle').textContent='ПАУЗА';$('resultText').textContent='Передохни и продолжай, когда будешь готов.';$('resultPrimary').textContent='ПРОДОЛЖИТЬ';$('resultSecondary').textContent='В МЕНЮ';$('gameActions').classList.add('show');$('resultPrimary').onclick=()=>{$('gameActions').classList.remove('show');game.ended=false;last=performance.now();raf=requestAnimationFrame(loop)};$('resultSecondary').onclick=()=>view('home')}
 $('pauseBtn').onclick=pause;
 $('play').onclick=()=>start(Math.min(save.unlocked-1,29));
-$('dailyBtn').onclick=()=>{const day=Math.floor(Date.now()/86400000);if(save.daily===day){toast('Бонус уже получен сегодня!');return}save.daily=day;save.coins+=100;persist();wallet();toast('Ежедневный бонус: +100 монет 🎁')};
+$('dailyBtn').onclick=()=>{const day=Math.floor(Date.now()/86400000);if(save.daily===day){toast('Бонус уже получен сегодня!');return}save.daily=day;save.coins+=100;save.tickets++;persist();wallet();toast('Бонус: +100 монет и 1 билет 🎁')};
 wallet();renderLevels();
 })();
 </script></body></html>
