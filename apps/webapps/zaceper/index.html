@@ -139,7 +139,11 @@ async function sha256(text){
 function wordFromHex(hex,offset){return Number.parseInt(hex.slice(offset,offset+8),16)>>>0}
 function binary32(n){return n.toString(2).padStart(32,'0')}
 function poolFor(tier){
- const pools={\n rare:[...skins.map((x,i)=>({kind:'skin',i,icon:'🎨',name:x[0]})).filter(x=>x.i>0&&x.i<7),...hats.map((x,i)=>({kind:'hat',i,icon:x[1]||'🙂',name:x[0]})).filter(x=>x.i>0&&x.i<3)],\n superrare:[...skins.map((x,i)=>({kind:'skin',i,icon:'🎨',name:x[0]})).filter(x=>x.i>=7&&x.i<14),...trails.map((x,i)=>({kind:'trail',i,icon:x[1]||'✨',name:x[0]})).filter(x=>x.i>0&&x.i<3)],\n mythic:[...skins.map((x,i)=>({kind:'skin',i,icon:'🎨',name:x[0]})).filter(x=>x.i>=14&&x.i<19),...hats.map((x,i)=>({kind:'hat',i,icon:x[1]||'🙂',name:x[0]})).filter(x=>x.i>=6)],\n ultra:[{kind:'skin',i:19,icon:'🌈',name:'Радуга'},{kind:'trail',i:5,icon:'🎉',name:'Конфетти'},{kind:'hat',i:2,icon:'👑',name:'Корона'}],
+ const pools={
+ rare:[...skins.map((x,i)=>({kind:'skin',i,icon:'🎨',name:x[0]})).filter(x=>x.i>0&&x.i<7),...hats.map((x,i)=>({kind:'hat',i,icon:x[1]||'🙂',name:x[0]})).filter(x=>x.i>0&&x.i<3)],
+ superrare:[...skins.map((x,i)=>({kind:'skin',i,icon:'🎨',name:x[0]})).filter(x=>x.i>=7&&x.i<14),...trails.map((x,i)=>({kind:'trail',i,icon:x[1]||'✨',name:x[0]})).filter(x=>x.i>0&&x.i<3)],
+ mythic:[...skins.map((x,i)=>({kind:'skin',i,icon:'🎨',name:x[0]})).filter(x=>x.i>=14&&x.i<19),...hats.map((x,i)=>({kind:'hat',i,icon:x[1]||'🙂',name:x[0]})).filter(x=>x.i>=6)],
+ ultra:[{kind:'skin',i:19,icon:'🌈',name:'Радуга'},{kind:'trail',i:5,icon:'🎉',name:'Конфетти'},{kind:'hat',i:2,icon:'👑',name:'Корона'}],
  common:[...skins.map((x,i)=>({kind:'skin',i,icon:'🎨',name:x[0]})).filter(x=>x.i>0&&x.i<7),...hats.map((x,i)=>({kind:'hat',i,icon:x[1]||'🙂',name:x[0]})).filter(x=>x.i>0&&x.i<3)],
  rare:[...skins.map((x,i)=>({kind:'skin',i,icon:'🎨',name:x[0]})).filter(x=>x.i>=7&&x.i<14),...hats.map((x,i)=>({kind:'hat',i,icon:x[1]||'🙂',name:x[0]})).filter(x=>x.i>=3&&x.i<6),...trails.map((x,i)=>({kind:'trail',i,icon:x[1]||'✨',name:x[0]})).filter(x=>x.i>0&&x.i<3)],
  epic:[...skins.map((x,i)=>({kind:'skin',i,icon:'🎨',name:x[0]})).filter(x=>x.i>=14&&x.i<19),...hats.map((x,i)=>({kind:'hat',i,icon:x[1]||'🙂',name:x[0]})).filter(x=>x.i>=6),...trails.map((x,i)=>({kind:'trail',i,icon:x[1]||'✨',name:x[0]})).filter(x=>x.i>=3)],
