@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#07111d">
 <title>Subway Surfers — SuPerLink MiniGames</title>
-<link rel="stylesheet" href="https://raw.githubusercontent.com/RohanChacko/Subway-Surfers/master/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/RohanChacko/Subway-Surfers@master/style.css">
 <style>
 :root{color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -58,7 +58,7 @@ body.playing #touch-controls{display:flex}
 <script>
 var modal=document.getElementById('ModalBox');
 var score=document.getElementById('GameScore');
-var music=new sound('https://raw.githubusercontent.com/RohanChacko/Subway-Surfers/master/assets/bgmusic.mp3');
+var music=new sound('https://cdn.jsdelivr.net/gh/RohanChacko/Subway-Surfers@master/assets/bgmusic.mp3');
 function start(){modal.style.display='flex';document.querySelector('.game_title').textContent='SUBWAY SURFERS';document.querySelector('.play_again').style.display='none';}
 document.getElementById('arrow').addEventListener('click',start_box);
 document.getElementById('play_again').addEventListener('click',restart_game);
@@ -69,23 +69,23 @@ function Game_over(){document.body.classList.remove('playing');modal.style.displ
 function sound(src){this.sound=document.createElement('audio');this.sound.src=src;this.sound.loop=true;this.sound.setAttribute('preload','auto');this.sound.style.display='none';document.body.appendChild(this.sound);this.play=function(){return this.sound.play();};this.stop=function(){this.sound.pause();this.sound.currentTime=0;};}
 start();
 </script>
-<script src="https://raw.githubusercontent.com/RohanChacko/Subway-Surfers/master/libs/gl-matrix.js"></script>
-<script src="https://raw.githubusercontent.com/RohanChacko/Subway-Surfers/master/libs/jquery-3.3.1.min.js"></script>
-<script src="https://raw.githubusercontent.com/RohanChacko/Subway-Surfers/master/libs/webgl-utils.js"></script>
-<script src="https://raw.githubusercontent.com/RohanChacko/Subway-Surfers/master/src/utility.js"></script>
-<script src="https://raw.githubusercontent.com/RohanChacko/Subway-Surfers/master/src/camera.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/RohanChacko/Subway-Surfers@master/libs/gl-matrix.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/RohanChacko/Subway-Surfers@master/libs/jquery-3.3.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/RohanChacko/Subway-Surfers@master/libs/webgl-utils.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/RohanChacko/Subway-Surfers@master/src/utility.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/RohanChacko/Subway-Surfers@master/src/camera.js"></script>
 <script src="./texture.js"></script>
-<script src="https://raw.githubusercontent.com/RohanChacko/Subway-Surfers/master/src/finishline.js"></script>
-<script src="https://raw.githubusercontent.com/RohanChacko/Subway-Surfers/master/src/boost.js"></script>
-<script src="https://raw.githubusercontent.com/RohanChacko/Subway-Surfers/master/src/obstacle.js"></script>
-<script src="https://raw.githubusercontent.com/RohanChacko/Subway-Surfers/master/src/barrier.js"></script>
-<script src="https://raw.githubusercontent.com/RohanChacko/Subway-Surfers/master/src/coin.js"></script>
-<script src="https://raw.githubusercontent.com/RohanChacko/Subway-Surfers/master/src/ground.js"></script>
-<script src="https://raw.githubusercontent.com/RohanChacko/Subway-Surfers/master/src/track.js"></script>
-<script src="https://raw.githubusercontent.com/RohanChacko/Subway-Surfers/master/src/police.js"></script>
-<script src="https://raw.githubusercontent.com/RohanChacko/Subway-Surfers/master/src/player.js"></script>
-<script src="https://raw.githubusercontent.com/RohanChacko/Subway-Surfers/master/src/wall.js"></script>
-<script src="https://raw.githubusercontent.com/RohanChacko/Subway-Surfers/master/src/keyhandler.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/RohanChacko/Subway-Surfers@master/src/finishline.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/RohanChacko/Subway-Surfers@master/src/boost.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/RohanChacko/Subway-Surfers@master/src/obstacle.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/RohanChacko/Subway-Surfers@master/src/barrier.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/RohanChacko/Subway-Surfers@master/src/coin.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/RohanChacko/Subway-Surfers@master/src/ground.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/RohanChacko/Subway-Surfers@master/src/track.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/RohanChacko/Subway-Surfers@master/src/police.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/RohanChacko/Subway-Surfers@master/src/player.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/RohanChacko/Subway-Surfers@master/src/wall.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/RohanChacko/Subway-Surfers@master/src/keyhandler.js"></script>
 <script>
 (function(){
   function tapKey(code){if(typeof statusKeys==='undefined')return;statusKeys[code]=true;window.setTimeout(function(){statusKeys[code]=false;},150);}
@@ -103,7 +103,7 @@ start();
   canvas.addEventListener('contextmenu',function(e){e.preventDefault();});
 })();
 </script>
-<script src="https://raw.githubusercontent.com/RohanChacko/Subway-Surfers/master/src/draw.js"></script>
-<script src="https://raw.githubusercontent.com/RohanChacko/Subway-Surfers/master/src/main.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/RohanChacko/Subway-Surfers@master/src/draw.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/RohanChacko/Subway-Surfers@master/src/main.js"></script>
 </body>
 </html>
