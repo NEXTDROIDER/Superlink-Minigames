@@ -76,6 +76,11 @@
       "id": "color",
       "path": "webapps/color/webapp.json",
       "entry": "webapps/color/base.html"
+    },
+    {
+      "id": "zacep",
+      "path": "zacep/webapp.json",
+      "entry": "zacep/index.html"
     }
   ]
 }
