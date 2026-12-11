@@ -1,10 +1,10 @@
 {
   "id": "zaceper",
   "name": "Zaceper",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "type": "game",
   "category": "New",
-  "description": "2D аркада Sky Express с SHA-256 гачей, боксами, коллекцией, уровнями и прокачкой.",
+  "description": "2D аркада Sky Express с ежедневными случайными боксами и дропами, шестью уровнями редкости, улучшениями, коллекцией и прокачкой.",
   "entry": "index.html",
   "icon": "icon.svg",
   "author": "CocoStore × SuPerLink"
