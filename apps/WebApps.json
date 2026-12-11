@@ -76,11 +76,6 @@
       "id": "color",
       "path": "webapps/color/webapp.json",
       "entry": "webapps/color/base.html"
-    },
-    {
-      "id": "subway",
-      "path": "webapps/subway/webapp.json",
-      "entry": "webapps/subway/base.html"
     }
   ]
 }
