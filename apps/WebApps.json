@@ -85,7 +85,7 @@
     {
       "id": "mcpeweb",
       "path": "webapps/mcpeweb/webapp.json",
-      "entry": "https://cdn.jsdelivr.net/gh/SanGraphic/MCPEweb@main/"
+      "entry": "https://cdn.jsdelivr.net/gh/SanGraphic/MCPEweb@main/index.html"
     }
   ]
 }
