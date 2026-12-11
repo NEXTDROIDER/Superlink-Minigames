@@ -76,11 +76,6 @@
       "id": "color",
       "path": "webapps/color/webapp.json",
       "entry": "webapps/color/base.html"
-    },
-    {
-      "id": "zaceper",
-      "path": "webapps/zaceper/webapp.json",
-      "entry": "webapps/zaceper/base.html"
     }
   ]
 }
