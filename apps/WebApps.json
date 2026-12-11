@@ -80,7 +80,7 @@
     {
       "id": "zaceper",
       "path": "webapps/zaceper/webapp.json",
-      "entry": "webapps/zaceper/base.html"
+      "entry": "webapps/zaceper/index.html"
     }
   ]
 }
