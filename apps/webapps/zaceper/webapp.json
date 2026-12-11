@@ -1,10 +1,10 @@
 {
   "id": "zaceper",
   "name": "Zaceper",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "type": "game",
   "category": "New",
-  "description": "2D аркада Sky Express с ежедневными случайными боксами и дропами, шестью уровнями редкости, улучшениями, коллекцией и прокачкой.",
+  "description": "2D аркада Sky Express с обновлённой 2D-графикой, улучшенной посадкой в транспорт, ежедневными боксами и дропами, коллекцией и прокачкой.",
   "entry": "index.html",
   "icon": "icon.svg",
   "author": "CocoStore × SuPerLink"
