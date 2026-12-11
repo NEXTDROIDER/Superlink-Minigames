@@ -79,8 +79,8 @@
     },
     {
       "id": "zaceper",
-      "path": "apps/zaceper/webapp.json",
-      "entry": "apps/zaceper/base.html"
+      "path": "webapps/zaceper/webapp.json",
+      "entry": "webapps/zaceper/base.html"
     }
   ]
 }
