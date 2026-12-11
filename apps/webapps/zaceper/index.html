@@ -119,8 +119,8 @@ const upgradeInfo=[
 const rarityInfo=[{id:'rare',name:'РЕДКИЙ',chance:42,color:'#5bc7ff'},{id:'superrare',name:'СУПЕРРЕДКИЙ',chance:28,color:'#65e7dc'},{id:'epic',name:'ЭПИЧЕСКИЙ',chance:16,color:'#d68bff'},{id:'mythic',name:'МИФИЧЕСКИЙ',chance:8,color:'#ff83c9'},{id:'legendary',name:'ЛЕГЕНДАРНЫЙ',chance:5,color:'#ffd86b'},{id:'ultra',name:'УЛЬТРА',chance:1,color:'#ff6b6b'}];
 const boxTypes=[
  {id:'basic',name:'Облачный бокс',icon:'📦',cost:1,currency:'ticket',desc:'Один бесплатный билет. Отличный старт.'},
- {id:'gold',name:'Золотой бокс',icon:'🎁',cost:250,currency:'coin',desc:'Больше шансов на редкие находки.',weights:[48,30,16,6]},
- {id:'legend',name:'Космический бокс',icon:'💎',cost:600,currency:'coin',desc:'Повышенные шансы на эпические предметы.',weights:[25,35,28,12]}
+ {id:'gold',name:'Золотой бокс',icon:'🎁',cost:250,currency:'coin',desc:'Больше шансов на редкие находки.',weights:[30,30,20,12,6,2]},
+ {id:'legend',name:'Космический бокс',icon:'💎',cost:600,currency:'coin',desc:'Повышенные шансы на эпические предметы.',weights:[15,25,25,18,12,5]}
 ];
 
 const boxRanks=[{name:'ОБЫЧНЫЙ',icon:'📦',cost:100},{name:'РЕДКИЙ',icon:'🟦',cost:180},{name:'ЭПИЧЕСКИЙ',icon:'🟪',cost:300},{name:'ЛЕГЕНДАРНЫЙ',icon:'👑',cost:0}],dropRanks=[{name:'РЕДКИЙ',icon:'🔹',cost:80},{name:'СУПЕРРЕДКИЙ',icon:'💠',cost:130},{name:'ЭПИЧЕСКИЙ',icon:'💜',cost:220},{name:'МИФИЧЕСКИЙ',icon:'🔮',cost:350},{name:'ЛЕГЕНДАРНЫЙ',icon:'🌟',cost:550},{name:'УЛЬТРА',icon:'🌈',cost:0}];
@@ -176,7 +176,7 @@ async function openBox(id){
   const binary=binary32(wordFromHex(hash,0));
   const rollNumber=wordFromHex(hash,0);
   const normalized=rollNumber/4294967296*10000;
-  const weights=box.weights||[60,25,11,4];let cursor=0,tier=rarityInfo[0];
+  const weights=box.weights||[42,28,16,8,5,1];let cursor=0,tier=rarityInfo[0];
   for(let i=0;i<rarityInfo.length;i++){cursor+=weights[i]*100;if(normalized<cursor){tier=rarityInfo[i];break}}
   const pool=poolFor(tier.id),pick=pool[wordFromHex(hash,8)%pool.length];
   let duplicate=!addOwned(pick),rewardCoins=0;
