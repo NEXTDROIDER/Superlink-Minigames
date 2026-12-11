@@ -6,6 +6,6 @@
   "category": "Песочница",
   "description": "Браузерная версия Minecraft Pocket Edition 0.6.1 Alpha с мультитачем и сохранением миров.",
   "entry": "https://sangraphic.github.io/MCPEweb/",
-  "icon": "https://sangraphic.github.io/MCPEweb/icon.png",
+  "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIGZpbGw9IiM4YjU3MmEiLz48cmVjdCB4PSI2NCIgeT0iNjQiIHdpZHRoPSIzODQiIGhlaWdodD0iMzg0IiBmaWxsPSIjNmM5YjM5Ii8+PC9zdmc+",
   "author": "SanGraphic"
 }
