@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Subway Surfers</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/RohanChacko/Subway-Surfers@master/style.css">
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#84ccf5;touch-action:none}
+#glcanvas{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;display:block}
+.modal{z-index:5}.modal-content{width:min(80vw,360px);height:auto;min-height:150px;border-radius:14px}
+.modal-header{padding:12px}.modal-header p{font-size:25px}
+.modal-footer{margin:18px auto 12px}
+.score{z-index:3;top:10px;bottom:auto;left:auto;right:10px;width:auto;height:auto}
+.score_box{width:110px;height:auto;padding:6px;border-radius:8px}
+#touch-controls{position:fixed;z-index:4;bottom:18px;left:0;right:0;display:flex;justify-content:space-between;padding:0 22px;pointer-events:none}
+.touch-group{display:flex;gap:12px}
+.touch-controls button{pointer-events:auto;border:1px solid #fff8;background:#1119;color:white;border-radius:16px;width:64px;height:58px;font-size:25px;touch-action:none}
+@media(hover:hover) and (pointer:fine){#touch-controls{display:none}}
+</style>
+</head>
+<body>
+<canvas id="glcanvas" width="1024" height="800" tabindex="-1"></canvas>
+<div id="ModalBox" class="modal"><div class="modal-content"><div class="modal-header">
+<p class="game_title"></p><p class="game_score" style="font-size:20px"></p>
+<div class="modal-footer" id="arrow" style="cursor:pointer"></div>
+<p class="play_again" id="play_again" style="font-size:22px;cursor:pointer"></p>
+</div></div></div>
+<div id="GameScore" class="score"><div class="score_content"><div class="score_box"><h1>Score</h1><h2 class="score_gain"></h2></div></div></div>
+<div id="touch-controls">
+ <div class="touch-group"><button id="left" aria-label="Влево">←</button><button id="right" aria-label="Вправо">→</button></div>
+ <div class="touch-group"><button id="jump" aria-label="Прыжок">↑</button></div>
+</div>
+<script>
+var modal=document.getElementById('ModalBox'),score=document.getElementById('GameScore'),music;
+function sound(src){this.sound=document.createElement('audio');this.sound.src=src;this.sound.preload='auto';this.sound.loop=true;this.play=()=>this.sound.play().catch(()=>{});this.stop=()=>this.sound.pause()}
+music=new sound('https://cdn.jsdelivr.net/gh/RohanChacko/Subway-Surfers@master/assets/bgmusic.mp3');
+function start(){modal.style.display='flex';document.querySelector('.game_title').textContent='Subway Surfers';document.querySelector('.play_again').style.display='none'}
+document.getElementById('arrow').addEventListener('click',()=>{game_start=true;music.play();modal.style.display='none';score.style.display='flex'});
+document.getElementById('play_again').addEventListener('click',()=>location.reload());
+function update_score(){var e=document.querySelector('.score_gain');if(e&&window.objects&&objects[0])e.textContent=objects[0].score}
+function Game_over(){modal.style.display='flex';score.style.display='none';document.querySelector('.game_title').textContent=game_over?'Game Over':'You Won!';var s=document.querySelector('.game_score');s.textContent='Your score: '+objects[0].score;s.style.display='block';document.querySelector('.modal-footer').style.display='none';var p=document.querySelector('.play_again');p.style.display='block';p.textContent='Play Again';music.stop()}
+function press(key){statusKeys[key]=true}
+function bindHold(id,key){const b=document.getElementById(id);b.addEventListener('pointerdown',e=>{e.preventDefault();press(key)});b.addEventListener('pointerup',e=>{e.preventDefault();statusKeys[key]=false});b.addEventListener('pointercancel',()=>statusKeys[key]=false);b.addEventListener('pointerleave',()=>statusKeys[key]=false)}
+bindHold('left',37);bindHold('right',39);bindHold('jump',32);
+start();
+</script>
+<script src="https://cdn.jsdelivr.net/gh/RohanChacko/Subway-Surfers@master/libs/gl-matrix.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/RohanChacko/Subway-Surfers@master/libs/jquery-3.3.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/RohanChacko/Subway-Surfers@master/libs/webgl-utils.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/RohanChacko/Subway-Surfers@master/src/utility.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/RohanChacko/Subway-Surfers@master/src/camera.js"></script>
+<script src="texture.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/RohanChacko/Subway-Surfers@master/src/finishline.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/RohanChacko/Subway-Surfers@master/src/boost.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/RohanChacko/Subway-Surfers@master/src/obstacle.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/RohanChacko/Subway-Surfers@master/src/barrier.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/RohanChacko/Subway-Surfers@master/src/coin.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/RohanChacko/Subway-Surfers@master/src/ground.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/RohanChacko/Subway-Surfers@master/src/track.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/RohanChacko/Subway-Surfers@master/src/police.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/RohanChacko/Subway-Surfers@master/src/player.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/RohanChacko/Subway-Surfers@master/src/wall.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/RohanChacko/Subway-Surfers@master/src/keyhandler.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/RohanChacko/Subway-Surfers@master/src/draw.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/RohanChacko/Subway-Surfers@master/src/main.js"></script>
+</body></html>
