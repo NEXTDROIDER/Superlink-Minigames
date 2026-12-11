@@ -1,10 +1,10 @@
 {
   "id": "zaceper",
   "name": "Zaceper",
-  "version": "2.4.0",
+  "version": "2.5.0",
   "type": "game",
   "category": "New",
-  "description": "2D экшен Sky Express: патрули, скрытность, погоня, укрытия, маршрутные испытания, коллекция и прокачка.",
+  "description": "Sky Express 2D action: 30 stages with five gameplay modes, pursuit, stealth, responsive gacha and collections.",
   "entry": "index.html",
   "icon": "icon.svg",
   "author": "CocoStore × SuPerLink"
