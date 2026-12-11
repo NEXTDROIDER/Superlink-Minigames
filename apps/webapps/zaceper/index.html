@@ -65,7 +65,7 @@ footer{height:24px;text-align:center;color:#8395bd;font-size:10px}
 </style></head><body>
 <div id="app"><header><div class="brand">NEXT<span>DROIDER</span> · ZACEPER</div><div class="wallet" id="wallet">🪙 0</div></header>
 <main id="screen">
-<section id="home" class="view active"><div class="logo">SKY <span>EXPRESS</span></div><div class="subtitle">2D приключение · садись в вагон · собирай монеты</div><div class="menuBtns"><button id="play">▶ ИГРАТЬ</button><button id="levelsBtn">🗺 УРОВНИ</button><button id="shopBtn">🎨 КОСМЕТИКА</button><button id="upgradeBtn">⚡ ПРОКАЧКА</button><button id="gachaBtn" class="gachaBtn">🎁 ГАЧА / БОКСЫ</button><button id="dailyBtn">🎁 БОНУС</button></div><div class="smallNote">Это вымышленный аркадный мир: герой запрыгивает с платформы прямо в открытый пассажирский вагон. Никаких реальных железнодорожных трюков.</div></section>
+<section id="home" class="view active"><div class="logo">SKY <span>EXPRESS</span></div><div class="subtitle">2D приключение · садись в вагон · собирай монеты</div><div class="menuBtns"><button id="play">▶ ИГРАТЬ</button><button id="levelsBtn">🗺 УРОВНИ</button><button id="shopBtn">🎨 КОСМЕТИКА</button><button id="upgradeBtn">⚡ ПРОКАЧКА</button><button id="gachaBtn" class="gachaBtn">🎁 ГАЧА / БОКСЫ</button><button id="dailyBtn">🎁 БОНУС</button></div><div class="smallNote">Фантастическая аркада: патруль охраны, безопасная платформа и посадка через открытую дверь. Никаких реальных трюков.</div></section>
 <section id="levels" class="view"><div class="topline"><h2>🗺 Карта миров</h2><button class="back" data-home>← НАЗАД</button></div><div id="levelGrid"></div></section>
 <section id="shop" class="view"><div class="topline"><h2>🎨 Гардероб</h2><button class="back" data-home>← НАЗАД</button></div><div id="shopGrid"></div></section>
 <section id="upgrades" class="view"><div class="topline"><h2>⚡ Прокачка</h2><button class="back" data-home>← НАЗАД</button></div><div id="upgradeGrid"></div></section>
@@ -202,9 +202,9 @@ new ResizeObserver(resize).observe(canvas);
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove('show'),1400)}
 function start(i){
  view('game');const l=levels[i],base=save.up.shield;
- game={level:i,phase:'approach',t:0,scroll:0,player:{x:90,y:0,vy:0,on:true,frame:0,inv:0},train:{x:W*.55,y:H-175,speed:105+ i*2,door:0},obstacles:[],coins:[],particles:[],hp:3+base,got:0,goal:l.coins,dist:l.distance,boardTime:0,elapsed:0,ended:false,score:0,stars:0,shake:0};
+ game={level:i,phase:'approach',t:0,scroll:0,player:{x:90,y:0,vy:0,on:true,frame:0,inv:0},train:{x:W*.55,y:H-175,speed:105+ i*2,door:0},obstacles:[],coins:[],particles:[],hp:3+base,got:0,goal:l.coins,dist:l.distance,boardTime:0,elapsed:0,ended:false,score:0,stars:0,shake:0,guards:[{x:W*.34,base:W*.34,dir:1,range:55,alert:0},{x:W*.72,base:W*.72,dir:-1,range:42,alert:0}]};
  for(let n=0;n<l.coins+8;n++)game.coins.push({x:W+220+n*105+Math.random()*35,y:H-155-Math.sin(n*1.4)*35,taken:false});
- $('gameActions').classList.remove('show');$('stageHud').textContent='УРОВЕНЬ '+(i+1)+' · '+l.name;$('health').textContent='❤'.repeat(game.hp);$('coinHud').textContent='🪙 0';last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);toast('Беги к двери и нажми ПРЫЖОК!')
+ $('gameActions').classList.remove('show');$('stageHud').textContent='УРОВЕНЬ '+(i+1)+' · '+l.name;$('health').textContent='❤'.repeat(game.hp);$('coinHud').textContent='🪙 0';last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);toast('Следи за охраной и дождись окна посадки!')
 }
 function drawBackground(t){
  const l=levels[game?game.level:0],pal=worlds[l.world],sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,pal.sky[0]);sky.addColorStop(.58,pal.sky[1]);sky.addColorStop(1,'#b4c5c1');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
@@ -228,12 +228,14 @@ function drawPlayer(){
  ctx.fillStyle='#f2c6a4';ctx.beginPath();ctx.arc(0,-41,12,0,Math.PI*2);ctx.fill();ctx.fillStyle='#243449';ctx.beginPath();ctx.arc(0,-45,12,Math.PI,Math.PI*2);ctx.fill();ctx.fillRect(-12,-45,24,5);ctx.fillStyle='#152b3e';ctx.beginPath();ctx.arc(4,-40,1.7,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#9c5c4e';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(3,-35,3,.15,1.3);ctx.stroke();
  if(save.hat!==0){ctx.font='18px system-ui';ctx.textAlign='center';ctx.fillText(hats[save.hat][1],0,-49)}if(save.trail){ctx.font='16px system-ui';ctx.fillText(trails[save.trail][1],-21,2)}ctx.restore();
 }
+function drawGuard(g){const x=g.x,y=H-119;ctx.save();ctx.translate(x,y);ctx.fillStyle='#07152255';ctx.beginPath();ctx.ellipse(0,17,19,5,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#172b46';ctx.lineWidth=8;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-5,-5);ctx.lineTo(-8,14);ctx.moveTo(5,-5);ctx.lineTo(8,14);ctx.stroke();rounded(-13,-31,26,31,7,'#244f78','#9bd8ff');ctx.fillStyle='#f0c39b';ctx.beginPath();ctx.arc(0,-42,12,0,Math.PI*2);ctx.fill();ctx.fillStyle='#17324d';ctx.fillRect(-13,-52,26,7);ctx.fillRect(-8,-57,16,7);ctx.fillStyle='#fff';ctx.font='bold 10px system-ui';ctx.textAlign='center';ctx.fillText(g.alert>0?'!':'ОХРАНА',0,-67);ctx.restore()}
 function burst(x,y,color,n){for(let i=0;i<n;i++)game.particles.push({x,y,vx:(Math.random()-.5)*180,vy:-30-Math.random()*150,t:0,life:.35+Math.random()*.5,color})}
 function draw(){
  drawBackground(game.elapsed);
  if(game.phase==='approach'){
   drawTrain();
   const p=game.player;
+  game.guards.forEach(drawGuard);
   drawPlayer();
   ctx.fillStyle='#fff';ctx.font='bold 14px system-ui';ctx.textAlign='center';ctx.fillText('ДВЕРЬ · ЗАПРЫГИВАЙ',game.train.x+Math.max(157,W*.27),H-208);
   ctx.fillStyle='#ffe08a';ctx.fillRect(0,H-111,W,3);
@@ -269,6 +271,7 @@ function update(dt){
   p.x=Math.max(25,Math.min(W-35,p.x+move*speed*dt));
   if(p.on&&g.jump){p.vy=500*(1+save.up.jump*.08);p.on=false;g.jump=false}
   p.vy-=1050*dt;p.y+=p.vy*dt;if(p.y<=0){p.y=0;p.vy=0;p.on=true}
+  g.guards.forEach(guard=>{guard.x+=guard.dir*(48+g.level*1.5)*dt;if(guard.x>guard.base+guard.range||guard.x<guard.base-guard.range)guard.dir*=-1;guard.alert=Math.max(0,guard.alert-dt);if(p.inv<=0&&Math.abs(guard.x-p.x)<27&&p.y<48){g.hp--;p.inv=1.25;guard.alert=.8;g.shake=6;burst(p.x,H-120,'#ff9a72',10);$('health').textContent='❤'.repeat(Math.max(0,g.hp));toast('Охранник заметил тебя!');if(g.hp<=0)end(false,'ОХРАНА ПОЙМАЛА','Попробуй пройти мимо патруля и дождись окна посадки.')}});
   board();
   if(g.train.x<-W*.5&&g.phase==='approach')end(false,'Поезд уехал','Нужно добраться до двери и прыгнуть внутрь.');
  }else if(g.phase==='ride'){
