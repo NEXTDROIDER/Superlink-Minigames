@@ -81,6 +81,11 @@
       "id": "zaceper",
       "path": "webapps/zaceper/webapp.json",
       "entry": "webapps/zaceper/index.html"
+    },
+    {
+      "id": "subway",
+      "path": "webapps/subway/webapp.json",
+      "entry": "webapps/subway/base.html"
     }
   ]
 }
