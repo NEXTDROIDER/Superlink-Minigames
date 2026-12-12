@@ -81,6 +81,21 @@
       "id": "minecraft",
       "path": "webapps/Minecraft/webapp.json",
       "entry": "webapps/Minecraft/index.html"
+    },
+    {
+      "id": "fnaf",
+      "path": "webapps/fnaf/webapp.json",
+      "entry": "webapps/fnaf/base.html"
+    },
+    {
+      "id": "slope",
+      "path": "webapps/slope/webapp.json",
+      "entry": "webapps/slope/base.html"
+    },
+    {
+      "id": "slowroads",
+      "path": "webapps/slowroads/webapp.json",
+      "entry": "webapps/slowroads/base.html"
     }
   ]
 }
