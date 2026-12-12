@@ -1,0 +1,11 @@
+{
+  "id": "slowroads",
+  "name": "Slow Roads",
+  "version": "1.0.0",
+  "type": "game",
+  "category": "Игры",
+  "description": "Расслабляющая игра с поездками по процедурным дорогам. Встроенная внешняя версия; источник списка: enterheadlines/infamymain.",
+  "entry": "base.html",
+  "author": "NEXTDROIDER",
+  "source": "https://github.com/enterheadlines/infamymain"
+}
