@@ -83,11 +83,6 @@
       "entry": "webapps/subway/base.html"
     },
     {
-      "id": "mcpeweb",
-      "path": "webapps/mcpeweb/webapp.json",
-      "entry": "https://cdn.jsdelivr.net/gh/SanGraphic/MCPEweb@main/index.html"
-    },
-    {
       "id": "minecraft",
       "path": "webapps/Minecraft/webapp.json",
       "entry": "webapps/Minecraft/index.html"
