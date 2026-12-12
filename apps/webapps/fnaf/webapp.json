@@ -1,0 +1,11 @@
+{
+  "id": "fnaf",
+  "name": "Five Nights at Freddy's",
+  "version": "1.0.0",
+  "type": "game",
+  "category": "Игры",
+  "description": "Хоррор-игра из исходного списка Infamy. Встроенная внешняя версия; источник списка: enterheadlines/infamymain.",
+  "entry": "base.html",
+  "author": "NEXTDROIDER",
+  "source": "https://github.com/enterheadlines/infamymain"
+}
