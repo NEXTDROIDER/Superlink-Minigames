@@ -5,6 +5,6 @@
   "type": "web",
   "category": "Каталог",
   "description": "Перенаправление на старый каталог SuperLink.",
-  "entry": "base.html",
+  "entry": "index.html",
   "author": "NEXTDROIDER"
 }
