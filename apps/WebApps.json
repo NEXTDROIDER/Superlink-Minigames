@@ -96,6 +96,11 @@
       "id": "slowroads",
       "path": "webapps/slowroads/webapp.json",
       "entry": "webapps/slowroads/base.html"
+    },
+    {
+      "id": "offline-pack",
+      "path": "webapps/offline-pack/webapp.json",
+      "entry": "webapps/offline-pack/base.html"
     }
   ]
 }
