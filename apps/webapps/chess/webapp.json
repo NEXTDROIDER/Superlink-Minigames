@@ -1,0 +1,11 @@
+{
+  "id": "chess",
+  "name": "Шахматы",
+  "version": "1.0.0",
+  "type": "game",
+  "category": "Настольная",
+  "description": "Шахматы против бота или друга онлайн по коду комнаты.",
+  "entry": "base.html",
+  "icon": "icon.svg",
+  "author": "CocoStore × SuPerLink"
+}
