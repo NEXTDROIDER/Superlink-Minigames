@@ -101,6 +101,16 @@
       "id": "offline-pack",
       "path": "webapps/offline-pack/webapp.json",
       "entry": "webapps/offline-pack/base.html"
+    },
+    {
+      "id": "chess",
+      "path": "webapps/chess/webapp.json",
+      "entry": "webapps/chess/base.html"
+    },
+    {
+      "id": "checkers",
+      "path": "webapps/checkers/webapp.json",
+      "entry": "webapps/checkers/base.html"
     }
   ]
 }
