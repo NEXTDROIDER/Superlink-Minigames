@@ -1,10 +1,10 @@
 {
   "id": "mcpeweb",
   "name": "Minecraft PE 0.6.1 Alpha",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "game",
   "category": "Песочница",
-  "description": "Minecraft Pocket Edition 0.6.1 Alpha в браузере. Загружается вместе с WASM и файлами данных из репозитория.",
+  "description": "Minecraft Pocket Edition 0.6.1 Alpha. Страница и файлы index.js, index.wasm и index.data загружаются из одного каталога CDN.",
   "entry": "https://cdn.jsdelivr.net/gh/SanGraphic/MCPEweb@main/index.html",
   "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIGZpbGw9IiM4YjU3MmEiLz48cmVjdCB4PSI2NCIgeT0iNjQiIHdpZHRoPSIzODQiIGhlaWdodD0iMzg0IiBmaWxsPSIjNmM5YjM5Ii8+PC9zdmc+",
   "author": "SanGraphic"
