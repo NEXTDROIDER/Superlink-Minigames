@@ -90,7 +90,7 @@
     {
       "id": "minecraft",
       "path": "webapps/Minecraft/webapp.json",
-      "entry": "webapps/Minecraft/base.html"
+      "entry": "webapps/Minecraft/index.html"
     }
   ]
 }
