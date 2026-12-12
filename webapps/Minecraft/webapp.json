@@ -1,0 +1,10 @@
+{
+  "id": "minecraft",
+  "name": "Minecraft — старый каталог",
+  "version": "1.0.0",
+  "type": "web",
+  "category": "Каталог",
+  "description": "Перенаправление на старый каталог SuperLink.",
+  "entry": "base.html",
+  "author": "NEXTDROIDER"
+}
