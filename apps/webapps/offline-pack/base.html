@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Offline HTML Games</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1010;color:#edf7f1;font:15px Arial,sans-serif}
+header{padding:18px 16px;background:#101b17;border-bottom:1px solid #263b30}h1{font-size:22px;margin:0 0 6px}p{margin:0;color:#9eb4a7;font-size:13px}
+#games{padding:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}
+.game{border:1px solid #294536;border-radius:12px;background:#14221b;color:#eafff0;padding:15px 12px;text-align:left;min-height:68px;font-size:14px}
+.game:active{background:#203a2c}#player{display:none;position:fixed;inset:0;background:#000;z-index:5}
+#player iframe{width:100%;height:100%;border:0;background:#000}
+#back{position:absolute;z-index:7;top:10px;left:10px;border:0;border-radius:9px;padding:10px 13px;background:#17251f;color:#fff}
+#status{padding:0 15px 14px;color:#81998b;font-size:12px}
+</style></head><body>
+<header><h1>Offline HTML Games</h1><p>Подборка одиночных браузерных игр · 30 игр</p></header>
+<div id="games"></div><div id="status">Игры загружаются с GitHub; после загрузки некоторые могут работать без сети.</div>
+<section id="player"><button id="back">← Назад</button><iframe id="frame" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe></section>
+<script>
+const source="https://raw.githubusercontent.com/CoolDude2349/Offline-HTML-Games-Pack/master/offline/";
+const games=[
+["2048","2048.html"],["2048 Cupcakes","2048-cupcakes.html"],["1 на 1: футбол","1-on-1-soccer.html"],["Теннис","1-on-1-tennis.html"],["Bad Ice Cream","bad-ice-cream.html"],["Bad Piggies","bad-piggies.html"],["Baseball Bros","baseball-bros.html"],["Basket Random","basket-random.html"],["Basketball Stars","basketball-stars.html"],["Bloxorz","bloxorz.html"],["Blumgi Racers","blumgi-racers.html"],["Boxel Rebound","boxel-rebound.html"],["Candy Crush","candy-crush.html"],["Capybara Clicker","capybara-clicker.html"],["Шахматы","chess.html"],["CircloO","circloO.html"],["Cookie Clicker","cookie-clicker.htm"],["Crossy Road","crossy-road.htm"],["Cut the Rope","cut-the-rope.html"],["Dadish","dadish.html"],["Doodle Jump","doodle-jump.html"],["Draw Climber","draw-climber.html"],["Duck Life","duck-life.html"],["Eggy Car","eggy-car.html"],["Fireboy & Watergirl","fireboy-and-watergirl.html"],["Flappy Bird","flappy-bird.html"],["Geometry Dash Lite","geometry-dash-lite.html"],["Google Dino","google-dino.html"],["Helix Jump","helix-jump.html"],["Minesweeper","minesweeper.html"]
+];
+const list=document.getElementById("games"),player=document.getElementById("player"),frame=document.getElementById("frame");
+for(const [name,file] of games){const b=document.createElement("button");b.className="game";b.textContent=name;b.onclick=()=>{frame.src=source+encodeURIComponent(file);player.style.display="block";};list.appendChild(b);}
+document.getElementById("back").onclick=()=>{frame.src="about:blank";player.style.display="none";};
+</script></body></html>
