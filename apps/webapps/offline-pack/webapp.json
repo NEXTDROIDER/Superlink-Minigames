@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "type": "game",
   "category": "Коллекция",
-  "description": "Подборка браузерных игр из Offline-HTML-Games-Pack.",
+  "description": "Подборка из 278 одиночных браузерных игр из Offline-HTML-Games-Pack.",
   "entry": "base.html",
   "author": "NEXTDROIDER",
   "source": "https://github.com/CoolDude2349/Offline-HTML-Games-Pack"
