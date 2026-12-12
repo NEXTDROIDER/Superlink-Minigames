@@ -1,0 +1,10 @@
+{
+  "id": "minecraft",
+  "name": "Minecraft",
+  "version": "1.0.0",
+  "type": "game",
+  "category": "Песочница",
+  "description": "Объединённый раздел Minecraft: старый каталог и Minecraft PE 0.6.1 Alpha.",
+  "entry": "index.html",
+  "author": "NEXTDROIDER"
+}
