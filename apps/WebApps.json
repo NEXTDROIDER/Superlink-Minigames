@@ -78,11 +78,6 @@
       "entry": "webapps/color/base.html"
     },
     {
-      "id": "subway",
-      "path": "webapps/subway/webapp.json",
-      "entry": "webapps/subway/base.html"
-    },
-    {
       "id": "minecraft",
       "path": "webapps/Minecraft/webapp.json",
       "entry": "webapps/Minecraft/index.html"
